@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    @apply bg-papel text-slate-800 antialiased font-medium;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection { @apply bg-oro-200 text-brand-900; }
+}
+
+@layer utilities {
+  /* Montos, folios y matrículas: números alineados */
+  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .scroll-fino::-webkit-scrollbar { height: 0; width: 0; }
+  /* Patrón sutil para fondos institucionales */
+  .patron {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+@media print {
+  body { background: white; }
+}
+
+@keyframes carga { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }

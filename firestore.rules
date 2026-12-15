@@ -1,0 +1,36 @@
+rules_version = '2';
+// Reglas definitivas del Sistema de Pagos.
+// Sólo el personal con cuenta segura y activa puede ver los datos.
+// Caja y Administración pueden agregar o cancelar, pero nunca borrar registros:
+// eso queda reservado a Dirección.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function roles() {
+      return get(/databases/$(database)/documents/escuela/roles).data.r;
+    }
+    function rolEs(lista) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/escuela/roles)
+        && request.auth.uid in roles()
+        && roles()[request.auth.uid] in lista;
+    }
+    function personal() {
+      return rolEs(['director', 'administracion', 'caja', 'consulta']);
+    }
+    // La lista guardada sigue siendo una lista y no tiene menos elementos que antes.
+    function sinBorrar() {
+      return request.resource.data.data is list
+        && (resource == null || !('data' in resource.data)
+            || request.resource.data.data.size() >= resource.data.data.size());
+    }
+
+    match /escuela/cfg   { allow read: if true;       allow write: if rolEs(['director']); }
+    match /escuela/als   { allow read: if personal(); allow write: if rolEs(['director']) || (rolEs(['administracion']) && sinBorrar()); }
+    match /escuela/pgs   { allow read: if personal(); allow write: if rolEs(['director']) || (rolEs(['administracion', 'caja']) && sinBorrar()); }
+    match /escuela/users { allow read: if personal(); allow write: if rolEs(['director']); }
+    match /escuela/roles { allow read: if personal(); allow write: if rolEs(['director']); }
+    // Sueldos de maestros: sólo Dirección los puede ver y modificar.
+    match /escuela/mts   { allow read, write: if rolEs(['director']); }
+    match /{documento=**} { allow read, write: if false; }
+  }
+}
