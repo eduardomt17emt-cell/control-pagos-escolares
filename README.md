@@ -2,7 +2,7 @@
 
 Aplicación web para que una escuela privada (preescolar, primaria y secundaria) registre colegiaturas, emita recibos y sepa en todo momento quién está al corriente y quién debe. La desarrollé para una escuela real, donde hoy la usa el personal de caja y dirección; esta versión pública funciona con **datos de demostración**.
 
-**Demo:** [enlace a la demo en Vercel] · Entra con cualquier rol desde la pantalla de inicio (contraseña `demo1234`). Los datos son ficticios y se guardan solo en tu navegador.
+**Demo:** [sistema-pagos-escolares-demo.vercel.app](https://sistema-pagos-escolares-demo.vercel.app) · Entra con cualquier rol desde la pantalla de inicio (contraseña `demo1234`). Los datos son ficticios y se guardan solo en tu navegador.
 
 ![Panel principal](docs/capturas/dashboard.png)
 
@@ -115,7 +115,7 @@ Las pantallas no saben qué backend usan: importan de `@backend`, y Vite decide 
 
 A web app for a private K-9 school to record tuition payments, issue receipts and track which families are up to date. I built it for a real school, where office staff use it every day; this public version runs on **demo data**.
 
-**Live demo:** [Vercel link] · Pick any role on the login screen (password `demo1234`). All data is fictional and stays in your browser.
+**Live demo:** [sistema-pagos-escolares-demo.vercel.app](https://sistema-pagos-escolares-demo.vercel.app) · Pick any role on the login screen (password `demo1234`). All data is fictional and stays in your browser.
 
 **Highlights**
 
