@@ -42,7 +42,7 @@ Los permisos no solo se ocultan en la interfaz: también los aplican las **regla
 
 ## Tecnologías
 
-React 19 · Vite · Tailwind CSS · Firebase Authentication · Cloud Firestore · SheetJS (exportar a Excel) · Vercel
+React 19 · Vite · Tailwind CSS · Firebase Authentication · Cloud Firestore · SheetJS (exportar a Excel) · Vitest + Testing Library · Vercel
 
 ## Capturas
 
@@ -67,6 +67,14 @@ npm run dev
 
 Abre `http://localhost:5173`. Sin configurar nada, el sistema arranca en **modo demo**: una escuela ficticia con alumnos, pagos y maestros de ejemplo guardados en `localStorage`. El botón «Reiniciar datos» de la barra superior regresa todo al inicio.
 
+### Pruebas
+
+```bash
+npm test
+```
+
+Corre 17 pruebas automáticas con Vitest y Testing Library: entrada con cada rol, cobro con recibo y folio, historial, reportes de adeudos, permisos por rol y el botón de reiniciar la demo.
+
 ### Con tu propio Firebase
 
 1. Crea un proyecto en Firebase y activa **Authentication → Correo electrónico/contraseña** y **Cloud Firestore**.
@@ -85,6 +93,7 @@ src/
     demo.js             misma interfaz, con datos en el navegador
     datosDemo.js        escuela, alumnos y pagos ficticios
 firestore.rules         permisos por rol en la base de datos
+pruebas/                pruebas de pantallas y del backend demo
 vite.config.js          elige el backend según VITE_BACKEND
 ```
 
@@ -93,7 +102,7 @@ Las pantallas no saben qué backend usan: importan de `@backend`, y Vite decide 
 ## Qué sigue
 
 - Dividir las pantallas en componentes por carpeta.
-- Pruebas unitarias de `logica.js` con Vitest.
+- Más pruebas unitarias de `logica.js` (tarifas, recargos, importe con letra).
 - Mejoras de accesibilidad en formularios.
 
 ## Autor
@@ -117,6 +126,6 @@ A web app for a private K-9 school to record tuition payments, issue receipts an
 - Four roles (Director, Admin, Cashier, Read-only) enforced both in the UI and in Firestore security rules.
 - Firestore transactions so two cashiers can charge at the same time without losing data, plus real-time sync.
 
-**Stack:** React 19, Vite, Tailwind CSS, Firebase Auth, Cloud Firestore, SheetJS, Vercel.
+**Stack:** React 19, Vite, Tailwind CSS, Firebase Auth, Cloud Firestore, SheetJS, Vitest + Testing Library, Vercel.
 
-**Run locally:** `npm install`, then `npm run dev`. It starts in demo mode with no setup; to use your own Firebase project, copy `.env.example` to `.env.local`.
+**Run locally:** `npm install`, then `npm run dev`. It starts in demo mode with no setup; to use your own Firebase project, copy `.env.example` to `.env.local`. Run `npm test` for 17 automated tests (login per role, payment with receipt, history, overdue report, role permissions).
