@@ -73,7 +73,7 @@ Abre `http://localhost:5173`. Sin configurar nada, el sistema arranca en **modo 
 npm test
 ```
 
-Corre 17 pruebas automáticas con Vitest y Testing Library: entrada con cada rol, cobro con recibo y folio, historial, reportes de adeudos, permisos por rol y el botón de reiniciar la demo.
+Corre 18 pruebas automáticas con Vitest y Testing Library: entrada con cada rol, cobro con recibo y folio, historial, reportes de adeudos, exportación a Excel, permisos por rol y el botón de reiniciar la demo.
 
 ### Con tu propio Firebase
 
@@ -128,4 +128,4 @@ A web app for a private K-9 school to record tuition payments, issue receipts an
 
 **Stack:** React 19, Vite, Tailwind CSS, Firebase Auth, Cloud Firestore, SheetJS, Vitest + Testing Library, Vercel.
 
-**Run locally:** `npm install`, then `npm run dev`. It starts in demo mode with no setup; to use your own Firebase project, copy `.env.example` to `.env.local`. Run `npm test` for 17 automated tests (login per role, payment with receipt, history, overdue report, role permissions).
+**Run locally:** `npm install`, then `npm run dev`. It starts in demo mode with no setup; to use your own Firebase project, copy `.env.example` to `.env.local`. Run `npm test` for 18 automated tests (login per role, payment with receipt, history, overdue report, Excel export, role permissions).
