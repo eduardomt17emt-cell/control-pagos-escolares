@@ -59,8 +59,8 @@ React 19 · Vite · Tailwind CSS · Firebase Authentication · Cloud Firestore �
 Necesitas Node.js 20 o más reciente.
 
 ```bash
-git clone [enlace del repositorio público]
-cd [nombre-del-repo]
+git clone https://github.com/eduardomt17emt-cell/control-pagos-escolares.git
+cd control-pagos-escolares
 npm install
 npm run dev
 ```
